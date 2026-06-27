@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openAddTaskModal()">Add Task</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    (ionInput)="filterTasks()">
+  </ion-searchbar>
+
+  <ion-item>
+    <ion-label>Filter by Category</ion-label>
+    <ion-select
+      [(ngModel)]="selectedCategoryId"
+      (ionChange)="filterTasks()">
+
+      <ion-select-option [value]="undefined">
+        All
+      </ion-select-option>
+
+      <ion-select-option
+        *ngFor="let category of categories"
+        [value]="category.id">
+        {{ category.name }}
+      </ion-select-option>
+
+    </ion-select>
+  </ion-item>
+
+  <ion-list>
+    <ion-item *ngFor="let task of filteredTasks">
+      <ion-checkbox
+        slot="start"
+        [checked]="task.completed"
+        (ionChange)="completeTask(task.id)">
+      </ion-checkbox>
+
+      <ion-label>
+        {{ task.title }}
+        <small *ngIf="task.categoryId">
+          ({{ getCategoryName(task.categoryId) }})
+        </small>
+      </ion-label>
+
+      <ion-button
+        slot="end"
+        color="danger"
+        (click)="deleteTask(task.id)">
+        Delete
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

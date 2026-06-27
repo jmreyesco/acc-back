@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openAddCategories()">Add Categories</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <form (ngSubmit)="onSubmit()" #taskForm="ngForm">
+    <ion-item>
+      <ion-label position="floating">Task Title</ion-label>
+      <ion-input
+        type="text"
+        [(ngModel)]="task.title"
+        name="title"
+        required
+        #title="ngModel">
+      </ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="title.invalid && title.touched">
+      Title is required
+    </ion-note>
+
+    <ion-item>
+      <ion-label position="floating">Description</ion-label>
+      <ion-textarea
+        [(ngModel)]="task.description"
+        name="description">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Category</ion-label>
+      <ion-select
+        [(ngModel)]="task.categoryId"
+        name="categoryId"
+        required
+        #categoryId="ngModel">
+        <ion-select-option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-note color="danger" *ngIf="categoryId.invalid && categoryId.touched">
+      Category is required
+    </ion-note>
+
+    <ion-button expand="full" type="submit" [disabled]="!taskForm.form.valid">
+      Save
+    </ion-button>
+  </form>
+
+  <ion-button expand="full" color="danger" (click)="onDelete()" *ngIf="isEditMode">
+    Delete Task
+  </ion-button>
+</ion-content>

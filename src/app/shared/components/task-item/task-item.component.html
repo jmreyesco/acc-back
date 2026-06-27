@@ -1,0 +1,26 @@
+<ion-item lines="full" [class.completed]="task.completed">
+
+  <!-- Checkbox -->
+  <ion-checkbox
+    slot="start"
+    [checked]="task.completed"
+    (ionChange)="onToggleComplete()">
+  </ion-checkbox>
+
+  <!-- Title -->
+  <ion-label>
+    <h2>{{ task.title }}</h2>
+    <p *ngIf="task.description">{{ task.description }}</p>
+  </ion-label>
+
+  <!-- Edit -->
+  <ion-button fill="clear" slot="end" (click)="onEdit()">
+    <ion-icon name="create-outline"></ion-icon>
+  </ion-button>
+
+  <!-- Delete -->
+  <ion-button fill="clear" color="danger" slot="end" (click)="onDelete()">
+    <ion-icon name="trash-outline"></ion-icon>
+  </ion-button>
+
+</ion-item>
